@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passeport Conf du Nord · version numérique</title>
+<meta name="claude:search" content="Version numérique du passeport de la journée conf du Nord : chaque participant à distance saisit son nom, son agence et son équipe, remplit les mots croisés des confs, le quiz au houblon et le quiz musical, puis envoie ses réponses. Page au style carnet de jeux, chevrons rouges et crème, bonhomme de neige, titres manuscrits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cookie&family=Urbanist:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1e3a5f;--red:#e2433a;--paper:#fffaf2;--ink:#1e2a3a;--soft:#4a5566;--pink:#ffd9d6;--yel:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cookie,cursive;font-weight:400;color:var(--navy);line-height:1.05;margin:0}
+h2{font-size:48px;text-align:center}
+h3{font-size:18px;font-weight:800;color:var(--navy);margin:0 0 8px}
+p{margin:0 0 10px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:repeating-linear-gradient(135deg,#d64036 0 22px,#fbf3e4 22px 44px);padding:28px 16px 36px}
+.card{max-width:640px;margin:0 auto;background:#fffdf8;border:4px solid var(--navy);box-shadow:10px 10px 0 rgba(30,58,95,.35);transform:rotate(-1.2deg);padding:18px 22px 20px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center}
+.card .pp{font-family:Cookie,cursive;font-size:64px;color:var(--red);line-height:.9}
+.card .sub{font-weight:800;color:var(--navy);font-size:20px}
+.card .ed{color:var(--soft);font-size:15px;margin-top:6px}
+.card .logo{width:150px;margin-top:10px}.card .logo svg{width:100%;height:auto;display:block}
+.snow svg{width:100%;height:auto}
+@media(max-width:520px){.card{grid-template-columns:minmax(0,1fr) 76px;padding:14px}.card .pp{font-size:50px}}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.15);outline:none}
+section{padding:40px 0 8px}
+.lead{text-align:center;max-width:620px;margin:8px auto 22px;color:var(--soft)}
+.box{background:#fff;border:2.5px solid var(--navy);border-radius:14px;padding:18px}
+label{font-weight:700;font-size:14px;color:var(--navy);display:block;margin-bottom:4px}
+input[type=text],select{width:100%;font:16px Urbanist,sans-serif;padding:10px 12px;border:2px solid #b8c3d1;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+input[type=text]:focus,select:focus{outline:3px solid var(--yel);border-color:var(--navy)}
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.team{position:relative;border:2.5px solid #b8c3d1;border-radius:14px;background:#fff;padding:10px 8px;text-align:center;cursor:pointer;font-weight:800;color:var(--navy)}
+.team svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 4px}
+.team input{position:absolute;opacity:0}
+.team:has(input:checked){border-color:var(--red);background:#fff1ef;box-shadow:4px 4px 0 var(--red)}
+.team:has(input:focus-visible){outline:3px solid var(--yel)}
+/* crossword */
+.xwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.xwrap{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;gap:0;width:100%;max-width:520px;margin:0 auto;position:sticky;top:60px}
+@media(max-width:760px){.grid{position:static}}
+.c{aspect-ratio:1;position:relative;background:#fff;border:1.5px solid var(--navy);margin:-.75px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(10px,2.6vw,17px);color:var(--navy);cursor:pointer}
+.c.m{background:var(--pink)}
+.c.on{background:#fff4c2}.c.m.on{background:#ffe3a8}
+.c.bad{color:var(--red);text-decoration:line-through}
+.c i{position:absolute;left:2px;top:0;font-style:normal;font-size:clamp(6px,1.4vw,9px);font-weight:800}
+.c b{position:absolute;right:1px;bottom:1px;width:clamp(8px,2vw,13px);height:clamp(8px,2vw,13px);border-radius:50%;background:var(--red);color:#fff;font-size:clamp(5px,1.2vw,8px);display:flex;align-items:center;justify-content:center}
+.defs h3{margin-top:6px}
+.def{margin-bottom:12px}
+.def p{font-size:15px;margin:0 0 4px}.def p b{color:var(--red)}
+.def input{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.def small{color:var(--soft);font-size:13px}
+.mys{margin-top:20px;background:var(--pink);border:2.5px dashed var(--red);border-radius:14px;padding:16px;text-align:center}
+.mys h3{font-family:Cookie,cursive;font-weight:400;font-size:34px;margin:0}
+.mys input{max-width:360px;text-align:center;text-transform:uppercase;letter-spacing:.15em;font-weight:900;font-size:20px}
+details{margin-top:16px;background:#fff;border:2px solid #d5dce5;border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:800;color:var(--navy);min-height:28px}
+.conf{padding:10px 0;border-top:1px solid #e6eaf0}.conf:first-of-type{border:0}
+.conf b{color:var(--navy)}.conf small{display:block;color:var(--soft)}
+/* quiz */
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:#fff;border:2px solid #d5dce5;border-radius:14px;padding:14px;margin-bottom:12px}
+.qn{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+.q p{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid var(--cc,#b8c3d1);font-weight:700;font-size:14px;color:var(--ink);background:#fff;cursor:pointer}
+.chip input:checked+span{background:var(--cc,var(--navy));color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--yel)}
+.music{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:10px}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:2px solid #d5dce5;border-radius:14px;padding:10px}
+.vy{width:40px;height:40px}
+.mrow .chip span{min-height:34px;padding:4px 10px;font-size:13px}
+/* send */
+.send{text-align:center}
+.recap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 18px}
+.recap span{background:#fff;border:2px solid #d5dce5;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.recap span.ok{border-color:#2f8c5a;color:#1f6b43}
+.btn,button{display:inline-block;text-decoration:none;font:800 17px Urbanist,sans-serif;border:0;border-radius:12px;padding:14px 28px;min-height:48px;cursor:pointer;background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--navy)}
+button:hover{filter:brightness(1.05)}button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;font-size:15px;padding:10px 18px;min-height:44px}
+.hint{max-width:560px;margin:14px auto 0;color:var(--soft);font-size:15px}
+.msg{margin:16px auto 0;max-width:620px;border-radius:14px;padding:14px 16px;text-align:left}
+.msg.ok{background:#e7f6ee;border:2px solid #2f8c5a}
+.msg.err{background:#fff1ef;border:2px solid var(--red)}
+.msg textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;margin:8px 0;border:1px solid #b8c3d1;border-radius:8px;padding:8px}
+footer{margin-top:50px;background:var(--navy);color:#fff;padding:26px 16px;text-align:center}
+footer .t{font-family:Cookie,cursive;font-size:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="card">
+  <div><div class="pp">Passeport</div><div class="sub">Conf du Nord · version numérique</div>
+  <div class="ed">3<sup>e</sup> édition · jeudi 17 décembre 2026 · pour celles et ceux qui jouent à distance</div>
+  <div class="logo"><svg width="548" height="142" viewBox="0 0 548 142" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
+<path d="M211.718 38.9676H227.053V103.032H211.718L211.028 95.0883C209.31 97.9508 207.037 100.267 204.209 102.037C201.383 103.811 198.041 104.698 194.186 104.698C189.536 104.698 185.176 103.801 181.114 102.008C177.05 100.214 173.479 97.7385 170.399 94.5764C167.321 91.416 164.911 87.7642 163.173 83.6211C161.433 79.4796 160.564 75.0369 160.564 70.2963C160.564 65.5556 161.391 61.433 163.045 57.4183C164.701 53.4036 167.015 49.8802 169.991 46.8464C172.965 43.8144 176.4 41.445 180.296 39.7364C184.192 38.0294 188.381 37.1734 192.865 37.1734C197.013 37.1734 200.731 38.1133 204.021 39.9932C207.309 41.873 210.106 44.2647 212.412 47.17L211.72 38.9694L211.718 38.9676ZM193.809 89.6423C197.077 89.6423 199.967 88.8103 202.481 87.1444C204.994 85.4786 206.964 83.2256 208.389 80.3853C209.814 77.545 210.526 74.4171 210.526 70.9982C210.526 67.5793 209.814 64.3897 208.389 61.5494C206.964 58.7092 204.983 56.4544 202.451 54.7886C199.915 53.1245 197.035 52.2907 193.81 52.2907C190.586 52.2907 187.64 53.1348 184.98 54.8194C182.32 56.5092 180.205 58.7605 178.633 61.5803C177.061 64.3966 176.277 67.5382 176.277 70.9965C176.277 74.4548 177.071 77.5964 178.664 80.4127C180.256 83.2324 182.384 85.4752 185.042 87.141C187.702 88.8068 190.624 89.6389 193.809 89.6389V89.6423Z" fill="#2D2D2E"></path>
+<path d="M273.304 54.5987H261.112V103.032H245.777V54.5987H236.476V38.9661H245.777V18.8496H261.112V38.9661H273.304V54.5987Z" fill="#2D2D2E"></path>
+<path d="M310.886 104.698C305.105 104.698 299.835 103.181 295.081 100.149C290.325 97.117 286.534 93.0389 283.706 87.9131C280.878 82.7889 279.464 77.1289 279.464 70.9348C279.464 66.2798 280.282 61.9123 281.916 57.8343C283.548 53.7545 285.801 50.1677 288.671 47.0707C291.541 43.9753 294.881 41.5511 298.695 39.7996C302.507 38.0482 306.572 37.1717 310.888 37.1717C315.788 37.1717 320.282 38.2297 324.367 40.3441C328.453 42.4567 331.919 45.3518 334.769 49.0241C337.617 52.6981 339.691 56.8824 340.99 61.5819C342.288 66.2798 342.582 71.1916 341.87 76.3157H295.931C296.517 78.7075 297.481 80.8543 298.823 82.7547C300.163 84.6551 301.859 86.1702 303.913 87.3019C305.965 88.4353 308.29 89.0208 310.888 89.0636C313.568 89.1064 316.01 88.4541 318.208 87.1101C320.407 85.7645 322.241 83.9394 323.707 81.6316L339.356 85.3484C336.801 91.029 332.987 95.6755 327.917 99.2827C322.849 102.893 317.172 104.698 310.888 104.698H310.886ZM295.425 64.5934H326.345C325.883 62.0305 324.911 59.7158 323.425 57.6425C321.937 55.5727 320.103 53.9171 317.926 52.6793C315.746 51.4398 313.4 50.82 310.888 50.82C308.375 50.82 306.048 51.4295 303.913 52.6468C301.775 53.864 299.963 55.5093 298.475 57.5809C296.989 59.6524 295.971 61.9911 295.427 64.5951L295.425 64.5934Z" fill="#2D2D2E"></path>
+<path d="M391.265 83.7477L405.091 91.3714C402.2 95.3861 398.575 98.6116 394.221 101.046C389.861 103.481 385.108 104.698 379.954 104.698C374.173 104.698 368.903 103.181 364.149 100.149C359.393 97.117 355.602 93.0492 352.774 87.9456C349.946 82.842 348.532 77.194 348.532 70.9998C348.532 66.302 349.35 61.9141 350.984 57.8343C352.616 53.7545 354.87 50.1677 357.74 47.0707C360.609 43.9753 363.951 41.5511 367.763 39.7996C371.575 38.0482 375.639 37.1717 379.955 37.1717C385.11 37.1717 389.862 38.3889 394.222 40.8234C398.579 43.258 402.203 46.5262 405.093 50.6266L391.266 58.1852C389.8 56.4783 388.072 55.1532 386.082 54.2133C384.092 53.2751 382.05 52.8026 379.955 52.8026C376.939 52.8026 374.215 53.6483 371.787 55.333C369.357 57.021 367.427 59.2398 366.005 61.9945C364.58 64.7509 363.868 67.7504 363.868 70.9964C363.868 74.2425 364.58 77.1803 366.005 79.9333C367.429 82.6879 369.357 84.8965 371.787 86.564C374.215 88.2298 376.941 89.0636 379.955 89.0636C382.134 89.0636 384.208 88.5825 386.176 87.6203C388.146 86.6599 389.842 85.3673 391.266 83.7443L391.265 83.7477Z" fill="#2D2D2E"></path>
+<path d="M473.968 62.5424V103.032H458.633V66.6428C458.633 64.1226 458.027 61.8268 456.811 59.7552C455.595 57.6837 453.973 56.0384 451.941 54.8211C449.909 53.6039 447.657 52.9961 445.185 52.9961C442.712 52.9961 440.46 53.6039 438.43 54.8211C436.396 56.0384 434.784 57.6837 433.59 59.7552C432.396 61.8268 431.798 64.1226 431.798 66.6428V103.032H416.465L416.401 38.9676H431.736L431.798 44.6705C433.936 42.3643 436.49 40.5376 439.466 39.1919C442.44 37.848 445.645 37.1734 449.081 37.1734C453.647 37.1734 457.817 38.3171 461.589 40.6026C465.359 42.8865 468.364 45.9425 470.608 49.7638C472.848 53.5868 473.97 57.8463 473.97 62.5441L473.968 62.5424Z" fill="#2D2D2E"></path>
+<path d="M532.665 38.9676H548V103.032H532.665L531.975 95.0883C530.257 97.9508 527.985 100.267 525.157 102.037C522.328 103.811 518.986 104.698 515.132 104.698C510.482 104.698 506.124 103.801 502.061 102.008C497.997 100.214 494.425 97.7385 491.346 94.5764C488.268 91.416 485.858 87.7642 484.12 83.6211C482.38 79.4796 481.51 75.0369 481.51 70.2963C481.51 65.5556 482.338 61.433 483.992 57.4183C485.646 53.4036 487.961 49.8802 490.937 46.8464C493.911 43.8144 497.347 41.445 501.243 39.7364C505.14 38.0294 509.328 37.1734 513.812 37.1734C517.959 37.1734 521.679 38.1133 524.969 39.9932C528.257 41.873 531.053 44.2647 533.357 47.17L532.667 38.9694L532.665 38.9676ZM514.756 89.6423C518.022 89.6423 520.914 88.8103 523.427 87.1444C525.941 85.4786 527.911 83.2256 529.335 80.3853C530.759 77.545 531.473 74.4171 531.473 70.9982C531.473 67.5793 530.759 64.3897 529.335 61.5494C527.911 58.7092 525.931 56.4544 523.398 54.7886C520.862 53.1245 517.982 52.2907 514.758 52.2907C511.533 52.2907 508.587 53.1348 505.927 54.8194C503.265 56.5092 501.151 58.7605 499.579 61.5803C498.007 64.3966 497.223 67.5382 497.223 70.9965C497.223 74.4548 498.019 77.5964 499.611 80.4127C501.203 83.2324 503.328 85.4752 505.989 87.141C508.65 88.8068 511.57 89.6389 514.756 89.6389V89.6423Z" fill="#2D2D2E"></path>
+<path d="M139.296 71C139.248 98.8977 136.639 118.334 126.225 128.703C116.08 139.293 97.0134 141.95 69.6473 142C42.2811 141.95 23.2146 139.292 13.0441 128.675C2.65515 118.333 0.0487032 98.896 0 70.9983C0.0487032 43.1006 2.65682 23.6638 13.0692 13.2957C23.2163 2.70674 42.2828 0.0496491 69.649 0C97.0152 0.0496491 116.082 2.70845 126.252 13.3231C136.641 23.6655 139.248 43.1023 139.296 71Z" fill="#F36858"></path>
+<path d="M50.2949 103.815C45.05 103.815 40.1277 102.295 35.872 99.2833C28.8907 94.344 24.5527 85.7325 24.5527 76.8128C24.5527 68.6378 27.1407 60.9079 32.2462 53.8372C37.1551 47.037 43.1943 42.5275 47.3962 39.9423C52.7368 36.6569 59.8424 34.4483 66.8893 33.8799C74.7893 33.2431 82.0024 34.724 87.1968 38.0488C89.6152 39.5964 90.344 42.8476 88.8275 45.3129C87.3093 47.7783 84.1202 48.5213 81.7018 46.9753C74.2703 42.221 60.4722 44.2087 52.7368 48.9664C48.55 51.5431 34.8896 61.1647 34.8896 76.8128C34.8896 82.3324 37.5245 87.626 41.7651 90.6272C46.1333 93.7174 51.6771 94.1198 57.7986 91.7897C59.5871 91.1083 61.4731 90.2026 63.3339 89.1086C62.8167 87.6568 62.4287 86.104 62.1751 84.4604C61.3909 79.3705 62.0357 74.6419 62.7142 71.5722C65.4483 59.1993 72.8848 54.5614 79.0449 55.4551C82.1653 55.907 84.6559 57.4907 86.2463 60.0382C88.7033 63.9707 88.7167 69.5862 86.2866 77.7116C84.8994 82.3529 82.041 86.9001 77.9667 90.9765C81.4196 92.9145 85.8164 93.6849 90.2987 93.0566C96.479 92.192 102.068 88.7303 105.254 83.7962C106.823 81.3651 110.029 80.6905 112.413 82.2913C114.798 83.8903 115.46 87.1586 113.89 89.5897C109.018 97.1398 100.931 102.209 91.7044 103.498C83.3191 104.673 75.2494 102.577 69.3446 97.7339C66.7935 99.3038 64.1064 100.639 61.4143 101.665C57.6323 103.105 53.8872 103.818 50.2932 103.818L50.2949 103.815ZM77.5368 65.8831C76.8045 65.8831 74.1779 67.6448 72.7991 73.8869C72.2449 76.395 72.0165 79.2113 72.2735 81.8102C74.1645 79.6119 75.634 77.1911 76.3982 74.6368C78.1414 68.8038 77.7803 66.5183 77.5956 65.8882C77.5939 65.8882 77.5922 65.8882 77.5906 65.8882C77.5738 65.8865 77.5552 65.8848 77.5368 65.8848V65.8831Z" fill="white"></path>
+<path d="M109.59 90.3241C111.566 90.3241 113.168 88.6906 113.168 86.6757C113.168 84.6608 111.566 83.0273 109.59 83.0273C107.613 83.0273 106.011 84.6608 106.011 86.6757C106.011 88.6906 107.613 90.3241 109.59 90.3241Z" fill="#F36858"></path>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2YThhZjBlZS03YTE3LTRkMTgtOTc3NS0xM2MzZTdmNWJjYWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFmptdLROX0bSS9fqg+zb8sAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MmYyMDBkMi0zNjYxLTQ2YmYtOGE4NC1iOTQ3NDkzNjJmMTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNojTBjjbMlN8gikb3gui+Z6wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMkq/zOZFcdZJ49X0X/MkNr+wLKYdUmx1r6Q5kWdvPWCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGrYI1EHFAydZbP/bJvnW2kAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAXwW3j7a9WXgnGFX9p2rCj9FVM9p8uTAMj9CxEhUFJZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSADZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZhOGFmMGVlLTdhMTctNGQxOC05Nzc1LTEzYzNlN2Y1YmNhYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBkOTcxM2FjLTViZWItNDYyOS04ZDJhLTNkNTZiYTIxMTMyNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAySr/M5kVx1knj1fRf8yQ2v7Asph1SbHWvpDmRZ289YKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg28ajRR3rAQ7kFTnubkZeQeSXHAkjjxxAVCooyQfUDmmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJqMTFTFp3pUtTbcmGG+9Y3RmDl/3/bhQ9+yWcatYfCZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOK/gsXQnM//A57L7vKUa9ebPSxy66zWEUjhtgohrMx4NFJbknK3peja1AO5wDc/hm1no+I6XSLr7KV0xxJdvFM=</c2pa:manifest></metadata></svg></div></div>
+  <div class="snow"><svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="100" cy="112" r="64" fill="#ffffff" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- hat -->
+ <rect x="58" y="30" width="84" height="22" rx="4" fill="#2f5d8c" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <rect x="44" y="48" width="112" height="16" rx="6" fill="#2f5d8c" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <rect x="58" y="38" width="84" height="8" fill="#ffd23f"/>
+ <!-- face -->
+ <circle cx="80" cy="96" r="7" fill="#2b2b2b"/><circle cx="120" cy="96" r="7" fill="#2b2b2b"/>
+ <circle cx="83" cy="93" r="2.5" fill="#fff"/><circle cx="123" cy="93" r="2.5" fill="#fff"/>
+ <path d="M98 108 L136 118 L98 120 Z" fill="#f08a2c" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+ <path d="M80 130 Q100 146 122 130" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="66" cy="118" r="8" fill="#f7a6a6" opacity=".7"/><circle cx="136" cy="120" r="8" fill="#f7a6a6" opacity=".7"/>
+ <!-- scarf Nord: red/yellow -->
+ <path d="M40 150 Q100 176 162 150 L166 170 L36 170 Z" fill="#e2433a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M70 160 L76 170 M100 164 L104 170 M130 160 L134 170" stroke="#ffd23f" stroke-width="8"/>
+</svg></div>
+ </div>
+</header>
+<nav><div class="wrap"><a href="#toi">Toi</a><a href="#mots">Mots croisés</a><a href="#houblon">Quiz au houblon</a><a href="#musical">Quiz musical</a><a href="#envoi">Envoyer</a></div></nav>
+
+<main class="wrap">
+<section id="toi">
+ <h2>Bienvenue, ch’ti conférencier !</h2>
+ <p class="lead">Remplis ton passeport au fil de la journée. Tes réponses restent enregistrées sur cet appareil tant que tu ne les as pas envoyées. Tu les envoies à la fin, en un clic.</p>
+ <div class="box">
+  <div class="ids">
+   <div><label for="prenom">Prénom</label><input type="text" id="prenom" autocomplete="given-name"></div>
+   <div><label for="nom">Nom</label><input type="text" id="nom" autocomplete="family-name"></div>
+   <div><label for="agence">Agence</label><select id="agence"><option value="">Choisis ton agence</option><option>Lille</option><option>Paris</option><option>Lyon</option><option>Toulouse</option><option>Montréal</option><option>Autre</option></select></div>
+  </div>
+  <label style="margin-top:16px">Ton équipe</label>
+  <div class="teams"><label class="team"><input type="radio" name="team" value="welsh"><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+ <!-- handles -->
+ <rect x="8" y="112" width="40" height="26" rx="12" fill="#4a4f57" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <rect x="212" y="112" width="40" height="26" rx="12" fill="#4a4f57" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- dish -->
+ <path d="M30 110 Q30 190 130 190 Q230 190 230 110 Z" fill="#5b616b" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="130" cy="110" rx="102" ry="34" fill="#3a3e45" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- toast -->
+ <path d="M62 112 L90 70 L190 70 L206 110 Z" fill="#d99a4e" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- cheese -->
+ <path d="M44 114 Q48 84 82 82 Q100 66 130 74 Q162 62 184 80 Q216 84 218 114 Q200 132 176 126 Q168 142 150 132 Q132 146 114 132 Q96 144 86 128 Q60 136 44 114 Z" fill="#f5b72a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="96" cy="100" rx="9" ry="5" fill="#e08f12"/>
+ <ellipse cx="170" cy="104" rx="8" ry="5" fill="#e08f12"/>
+ <ellipse cx="140" cy="118" rx="6" ry="4" fill="#e08f12"/>
+ <!-- egg -->
+ <path d="M104 86 Q100 56 132 54 Q168 50 164 82 Q164 104 134 102 Q106 106 104 86 Z" fill="#fffdf6" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="134" cy="79" r="15" fill="#ffb21e" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="129" cy="74" r="4" fill="#fff3c4"/>
+ <!-- steam -->
+ <path d="M60 50 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#9fb3c8" stroke-width="6" stroke-linecap="round"/>
+ <path d="M200 50 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#9fb3c8" stroke-width="6" stroke-linecap="round"/>
+</svg><span>Welsh</span></label><label class="team"><input type="radio" name="team" value="frites"><svg viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg">
+ <!-- hut body -->
+ <rect x="48" y="90" width="164" height="124" rx="6" fill="#f3d9a4" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- roof sign -->
+ <path d="M30 64 L230 64 L210 26 L50 26 Z" fill="#2f5d8c" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <text x="130" y="56" text-anchor="middle" font-family="Urbanist" font-weight="900" font-size="28" fill="#ffd23f" letter-spacing="2">FRITES</text>
+ <!-- awning -->
+ <path d="M40 64 L70 64 L70 96 Q55 112 40 96 Z" fill="#e2433a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 64 L100 64 L100 96 Q85 112 70 96 Z" fill="#fffdf6" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 64 L130 64 L130 96 Q115 112 100 96 Z" fill="#e2433a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M130 64 L160 64 L160 96 Q145 112 130 96 Z" fill="#fffdf6" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 64 L190 64 L190 96 Q175 112 160 96 Z" fill="#e2433a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 64 L220 64 L220 96 Q205 112 190 96 Z" fill="#fffdf6" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- window -->
+ <rect x="68" y="118" width="124" height="54" rx="4" fill="#6b4a2e" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- counter -->
+ <rect x="56" y="168" width="148" height="16" rx="4" fill="#c97b3a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- cone of fries on counter -->
+ <g transform="translate(108 96)">
+  <rect x="6" y="6" width="9" height="44" rx="2" fill="#ffd23f" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-12 10 40)"/>
+  <rect x="18" y="0" width="9" height="50" rx="2" fill="#ffd23f" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="30" y="4" width="9" height="46" rx="2" fill="#ffd23f" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 34 40)"/>
+  <path d="M0 40 L46 40 L30 76 L16 76 Z" fill="#fffdf6" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 52 L38 52" stroke="#e2433a" stroke-width="6"/>
+ </g>
+ <!-- door/bottom panel -->
+ <rect x="84" y="192" width="92" height="12" rx="3" fill="#e2433a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg><span>Baraque à frites</span></label><label class="team"><input type="radio" name="team" value="maroilles"><svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="130" cy="192" rx="120" ry="20" fill="#e8eef4" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- block -->
+ <path d="M40 92 L76 52 L196 52 L160 92 Z" fill="#f39a3a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M160 92 L196 52 L196 142 L160 182 Z" fill="#c9631a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <rect x="40" y="92" width="120" height="90" fill="#e07a22" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+ <!-- crust grid on top -->
+ <g stroke="#b85a12" stroke-width="3.5" stroke-linecap="round">
+  <path d="M70 92 L106 52"/><path d="M100 92 L136 52"/><path d="M130 92 L166 52"/>
+  <path d="M58 72 L178 72"/>
+ </g>
+ <g stroke="#b85a12" stroke-width="3.5" stroke-linecap="round" opacity=".7">
+  <path d="M70 100 L70 176"/><path d="M100 100 L100 176"/><path d="M130 100 L130 176"/>
+ </g>
+ <!-- wedge slice -->
+ <g transform="translate(168 108)">
+  <path d="M0 76 L70 76 L70 44 Z" fill="#fff1c9" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70 76 L82 66 L82 34 L70 44 Z" fill="#c9631a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 76 L70 44 L82 34 L14 66 Z" fill="#f39a3a" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="44" cy="66" r="4" fill="#e9cf86"/><circle cx="58" cy="60" r="3" fill="#e9cf86"/>
+ </g>
+</svg><span>Maroilles</span></label></div>
+ </div>
+</section>
+
+<section id="mots">
+ <h2>Mission 1 · Les mots croisés</h2>
+ <p class="lead">Chaque définition renvoie au résumé d’une conférence. Tape le mot-clé sous sa définition : la grille se remplit toute seule. Les cases roses donnent le mot mystère.</p>
+ <div class="xwrap">
+  <div class="grid" id="grid" aria-hidden="true"></div>
+  <div class="defs" id="defs"></div>
+ </div>
+ <div class="mys"><h3>Le mot mystère</h3><p>Lettres des cases roses, dans l’ordre des pastilles (2 mots, 4 + 8 lettres)</p><input type="text" id="mystere" aria-label="Mot mystère" autocomplete="off"></div>
+ <details><summary>Relire les résumés des confs</summary><div class="conf"><b>Agency Agentic Platform : le projet à l’ère de l’IA</b><small>William Ferreira et Florian Chevallier · 09:45</small>Un skill par-ci, un assistant par-là… L’Agency Agentic Platform (AAP) rassemble agents et skills dans une plateforme commune, une usine agentique qui accompagne un projet de l’appel d’offres à la maintenance, avec une validation humaine à chaque étape.</div><div class="conf"><b>L’IA générative au service du test</b><small>Ludivine Dauthuille · 10:30</small>La qualité, c’est répondre aux besoins des utilisateurs. L’IA ne change ni le cycle de test ni les rôles, mais elle accélère chaque étape : la QA devient une QA augmentée. L’IA accélère, l’équipe QA pilote.</div><div class="conf"><b>Et toi, tu fais quoi quand ça dérape ?</b><small>Cécile D’Amico · 11:15</small>Une remarque sur les origines, un faux compliment qui cache un stéréotype… On apprend à repérer les micro-agressions du quotidien et à muscler ses réflexes, pour ne plus rester sans voix, qu’on soit ciblé·e ou témoin.</div><div class="conf"><b>Super, l’IA fait mon taf… Alors pourquoi je me sens encore plus débordé ?</b><small>Maxime Gonzalez et Cécile D’Amico · 14:00</small>L’IA promet de nous faire gagner du temps, mais notre cerveau est-il vraiment soulagé ? Études, retours d’expérience et pistes concrètes face à la charge cognitive, mentale et attentionnelle.</div><div class="conf"><b>De l’idée au produit en quelques clics : et si tout le monde pouvait bâtir sa propre app IA &amp; Data ?</b><small>Mohamed Diakité · 14:45</small>Comment passer d’une idée à un MVP sans monter d’infrastructure ? Découverte de Databricks Apps pour créer et tester vite une application data ou IA, accessible à tous les profils.</div><div class="conf"><b>Ton CV est-il invisible ? Ce que l’IA change pour les candidats</b><small>Ségolène Varet · 15:30</small>Ton curriculum vitae est de plus en plus souvent filtré par des outils d’IA avant d’être lu. Comment ces outils le lisent, et des actions concrètes pour améliorer sa visibilité.</div><div class="conf"><b>Du copier-coller à l’agent : l’expertise webperf augmentée par l’IA</b><small>Anthony Melique · 16:30</small>Du tableur rempli à la main à un outil d’audit presque autonome, codé avec une IA agentique : quatre étapes d’outillage webperf. Le fil rouge : la place de l’expertise métier face à l’IA.</div></details>
+</section>
+
+<section id="houblon">
+ <h2>Mission 2 · Le quiz au houblon</h2>
+ <p class="lead">Choisis la bonne ville pour chaque question. Chaque réponse est l’une de nos six villes.</p>
+ <div id="beer"></div>
+</section>
+
+<section id="musical">
+ <h2>Mission 3 · Le quiz musical</h2>
+ <p class="lead">13h15, pendant la pause déjeuner. Pour chaque extrait, retrouve l’agence liée à la chanson ou à l’artiste. On ne cherche ni le titre ni l’artiste, seulement la ville. <b>18 extraits, 3 par ville.</b></p>
+ <div class="music" id="music"></div>
+</section>
+
+<section id="envoi" class="send">
+ <h2>Envoyer mon passeport</h2>
+ <p class="lead">Quand tu as fini (ou avant ton départ), envoie tes réponses. Tu peux corriger et renvoyer : c’est ton dernier envoi qui compte.</p>
+ <div class="recap" id="recap"></div>
+ <button id="go" type="button">Envoyer mes réponses</button>
+ <div id="out"></div>
+</section>
+</main>
+<footer><div class="t">Bisous du Nord !</div><p>Merci d’avoir joué le jeu, sur place comme à distance.</p></footer>
+
+<script>
+{
+const L={"W": 16, "H": 14, "words": [{"n": 1, "d": "H", "x": 4, "y": 0, "l": 9, "q": "Charge… : ce qui encombre notre cerveau, même quand l’IA fait le taf (Maxime et Cécile)"}, {"n": 3, "d": "H", "x": 2, "y": 2, "l": 10, "q": "Plateforme dont les Apps créent une app data ou IA sans monter d’infra (Mohamed)"}, {"n": 7, "d": "H", "x": 0, "y": 7, "l": 15, "q": "Petites phrases du quotidien qui créent un vrai malaise (Cécile)"}, {"n": 9, "d": "H", "x": 3, "y": 9, "l": 9, "q": "Ce qui décide toujours quoi mesurer, même avec l’IA (Anthony)"}, {"n": 10, "d": "H", "x": 1, "y": 11, "l": 5, "q": "Elle est agentique et suit un projet de l’AO à la maintenance (Florian et William)"}, {"n": 12, "d": "H", "x": 6, "y": 13, "l": 10, "q": "Ce que cache parfois un faux compliment (Cécile)"}, {"n": 2, "d": "V", "x": 11, "y": 0, "l": 10, "q": "Ce que ton CV doit gagner face aux outils d’IA (Ségolène)"}, {"n": 4, "d": "V", "x": 13, "y": 2, "l": 9, "q": "Avec l’IA, la QA devient une QA… (Ludivine)"}, {"n": 5, "d": "V", "x": 1, "y": 3, "l": 10, "q": "Le C de CV (Ségolène)"}, {"n": 6, "d": "V", "x": 8, "y": 5, "l": 9, "q": "Se dit de l’IA qui code l’outil d’audit presque seule (Anthony)"}, {"n": 8, "d": "V", "x": 5, "y": 7, "l": 3, "q": "Sigle de la plateforme commune d’agents et de skills (Florian et William)"}, {"n": 11, "d": "V", "x": 14, "y": 11, "l": 3, "q": "Ce qu’on vise en premier pour passer d’une idée à un produit (Mohamed)"}], "mys": [[11, 8, 1], [5, 0, 2], [1, 4, 3], [10, 9, 4], [15, 13, 5], [4, 11, 6], [10, 7, 7], [8, 13, 8], [6, 2, 10], [1, 10, 11], [13, 9, 12], [14, 11, 9]]};
+const CITIES=["Lille","Paris","Lyon","Toulouse","Montréal","Barcelone"];
+const CC={"Lille":"#e2433a","Paris":"#2f5d8c","Lyon":"#f39a3a","Toulouse":"#d9708f","Montréal":"#1e3a5f","Barcelone":"#c9a227"};
+const BEER=["Quelle agence se trouve dans la région qui compte le plus de microbrasseries ?", "La brasserie Damm, connue pour sa bière Estrella, a été fondée en 1876 par un brasseur alsacien. Dans quelle ville ?", "La brasserie Ninkasi porte le nom d’une déesse sumérienne de la bière. D’où vient-elle ?", "De quelle région la bière de garde, style traditionnel, est-elle originaire ?", "La brasserie de la Goutte d’Or porte le nom d’un quartier de sa ville. Laquelle ?", "Fondée en 1885 par les frères Stieber, la brasserie Montplaisir était la plus importante de sa ville. Laquelle ?"];
+const TEAMN={welsh:"Welsh",frites:"Baraque à frites",maroilles:"Maroilles"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="passeport-nord-2026";
+
+/* ---------- crossword ---------- */
+const cells={};
+L.words.forEach(w=>{for(let i=0;i<w.l;i++){const x=w.d=="H"?w.x+i:w.x,y=w.d=="H"?w.y:w.y+i,k=x+","+y;(cells[k]=cells[k]||{x,y,w:[]}).w.push(w.d+w.n)}});
+const starts={};L.words.forEach(w=>starts[w.x+","+w.y]=w.n);
+const mys={};L.mys.forEach(([x,y,k])=>mys[x+","+y]=k);
+const g=$("grid");g.style.gridTemplateColumns=`repeat(${L.W},minmax(0,1fr))`;
+let gh="";
+for(let y=0;y<L.H;y++)for(let x=0;x<L.W;x++){const k=x+","+y,c=cells[k];
+ gh+=c?`<div class="c${mys[k]?" m":""}" data-k="${k}">${starts[k]?`<i>${starts[k]}</i>`:""}${mys[k]?`<b>${mys[k]}</b>`:""}<span></span></div>`:"<div></div>"}
+g.innerHTML=gh;
+const dh=d=>L.words.filter(w=>w.d==d).map(w=>`<div class="def"><p><b>${w.n}</b> ${esc(w.q)}</p><input type="text" id="w-${w.d}${w.n}" data-w="${w.d}${w.n}" maxlength="${w.l+4}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${w.d=="H"?"Horizontal":"Vertical"} ${w.n}"><small>${w.l} lettres</small></div>`).join("");
+$("defs").innerHTML=`<h3>Horizontalement</h3>${dh("H")}<h3>Verticalement</h3>${dh("V")}`;
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+function paint(){
+ const at={};
+ L.words.forEach(w=>{const v=norm($("w-"+w.d+w.n).value);for(let i=0;i<w.l;i++){const ch=v[i];if(!ch)continue;const k=w.d=="H"?(w.x+i)+","+w.y:w.x+","+(w.y+i);(at[k]=at[k]||[]).push(ch)}});
+ g.querySelectorAll(".c").forEach(el=>{const a=at[el.dataset.k]||[];el.querySelector("span").textContent=a[0]||"";el.classList.toggle("bad",a.length>1&&a[0]!==a[1])});
+}
+function hl(id){g.querySelectorAll(".c").forEach(el=>el.classList.toggle("on",!!id&&cells[el.dataset.k].w.includes(id)))}
+$("defs").addEventListener("input",()=>{paint();save()});
+$("defs").addEventListener("focusin",e=>hl(e.target.dataset.w));
+$("defs").addEventListener("focusout",()=>hl(null));
+g.addEventListener("click",e=>{const el=e.target.closest(".c");if(!el)return;const ws=cells[el.dataset.k].w;$("w-"+ws[0]).focus();$("w-"+ws[0]).scrollIntoView({block:"center",behavior:"smooth"})});
+
+/* ---------- quizzes ---------- */
+const chips=(name,small)=>CITIES.map(c=>`<label class="chip" style="--cc:${CC[c]}"><input type="radio" name="${name}" value="${c}"><span>${c}</span></label>`).join("");
+$("beer").innerHTML=BEER.map((q,i)=>`<div class="q"><div class="qn">${i+1}</div><div><p>${esc(q)}</p><div class="chips">${chips("b"+i)}</div></div></div>`).join("");
+const vinyl=n=>`<svg viewBox="0 0 40 40" class="vy" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1e2a3a"/><circle cx="20" cy="20" r="14" fill="none" stroke="#3b4a5e"/><circle cx="20" cy="20" r="9.5" fill="#e2433a"/><text x="20" y="24.2" text-anchor="middle" font-family="Urbanist" font-weight="900" font-size="12.5" fill="#fff">${n}</text></svg>`;
+$("music").innerHTML=Array.from({length:18},(_,i)=>`<div class="mrow" role="group" aria-label="Extrait ${i+1}">${vinyl(i+1)}<div class="chips">${chips("m"+i)}</div></div>`).join("");
+
+/* ---------- state ---------- */
+const radio=n=>{const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:""};
+function collect(){
+ const xw={};L.words.forEach(w=>xw[w.d+w.n]=$("w-"+w.d+w.n).value.trim());
+ return{prenom:$("prenom").value.trim(),nom:$("nom").value.trim(),agence:$("agence").value,equipe:radio("team"),
+  xw,mystere:$("mystere").value.trim(),houblon:BEER.map((_,i)=>radio("b"+i)),musique:Array.from({length:18},(_,i)=>radio("m"+i))};
+}
+function fill(d){
+ if(!d)return;["prenom","nom","agence","mystere"].forEach(k=>{if(d[k]!=null)$(k).value=d[k]});
+ const set=(n,v)=>{const r=v&&document.querySelector(`input[name="${n}"][value="${CSS.escape(v)}"]`);if(r)r.checked=true};
+ set("team",d.equipe);(d.houblon||[]).forEach((v,i)=>set("b"+i,v));(d.musique||[]).forEach((v,i)=>set("m"+i,v));
+ Object.entries(d.xw||{}).forEach(([k,v])=>{const el=$("w-"+k);if(el)el.value=v});paint();
+}
+function recap(){
+ const d=collect(),xn=Object.values(d.xw).filter(Boolean).length,bn=d.houblon.filter(Boolean).length,mn=d.musique.filter(Boolean).length;
+ const it=[["Identité",d.prenom&&d.nom&&d.equipe?1:0,d.prenom&&d.nom&&d.equipe?"complète":"à compléter"],["Mots croisés",xn==12,xn+"/12"],["Mot mystère",!!d.mystere,d.mystere?"rempli":"vide"],["Houblon",bn==6,bn+"/6"],["Musical",mn==18,mn+"/18"]];
+ $("recap").innerHTML=it.map(([a,ok,b])=>`<span class="${ok?"ok":""}">${a} : ${b}</span>`).join("");
+}
+let tm;function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}},300);recap()}
+document.addEventListener("change",save);document.querySelector("main").addEventListener("input",save);
+try{fill(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+recap();
+
+/* ---------- send (Google Apps Script endpoint) ---------- */
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwdML7JLz1lBhusO25EiJ_IVUqVSTbbwlfVmspER-J-O9BAatvVMTQXfqwgreElW4wAlA/exec";
+const out=$("out"),go=$("go");
+function payload(d){return{prenom:d.prenom,nom:d.nom,agence:d.agence,equipe:TEAMN[d.equipe]||"",xw:L.words.map(w=>norm(d.xw[w.d+w.n])),mystere:norm(d.mystere),houblon:d.houblon,musique:d.musique}}
+function fallback(p){
+ const txt="PASSEPORT CONF DU NORD\n"+JSON.stringify(p);
+ out.innerHTML=`<div class="msg err"><b>L’envoi n’a pas abouti.</b><p>Réessaie dans un instant. Si ça bloque encore, copie le texte ci-dessous et envoie-le à l’équipe d’organisation sur Slack : tes réponses compteront pareil.</p><textarea readonly id="fb"></textarea><button class="sec" type="button" id="cp">Copier mes réponses</button> <span id="cpm"></span></div>`;
+ $("fb").value=txt;$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("cpm").textContent="Copié !"}catch(e){$("fb").select();$("cpm").textContent="Sélectionne le texte et copie-le (Ctrl+C)."}};
+}
+function done(d){
+ const t=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ try{localStorage.setItem(KEY+"-sent",t)}catch(e){}
+ out.innerHTML=`<div class="msg ok"><b>Bien reçu, ${esc(d.prenom)} !</b><p>Ton passeport est envoyé (${t}). Si tu corriges quelque chose, renvoie-le : c’est ton dernier envoi qui compte. Bon courage à la Team ${esc(TEAMN[d.equipe]||"")} !</p></div>`;
+}
+try{const s=localStorage.getItem(KEY+"-sent");if(s)out.innerHTML=`<div class="msg ok"><b>Passeport déjà envoyé à ${esc(s)}.</b><p>Tu peux le corriger et le renvoyer si besoin.</p></div>`}catch(e){}
+go.addEventListener("click",async()=>{
+ const d=collect();
+ if(!d.prenom||!d.nom||!d.equipe){out.innerHTML=`<div class="msg err"><b>Il manque ton prénom, ton nom ou ton équipe.</b><p>Remonte en haut de la page pour les compléter.</p></div>`;$("toi").scrollIntoView({behavior:"smooth"});return}
+ const p=payload(d),body=JSON.stringify(p);
+ go.disabled=true;go.textContent="Envoi…";
+ try{
+  const r=await fetch(ENDPOINT,{method:"POST",body});
+  const j=await r.json().catch(()=>({}));
+  if(j.ok)done(d);else throw new Error("bad");
+ }catch(e){
+  try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body});done(d)}catch(e2){fallback(p)}
+ }
+ go.disabled=false;go.textContent="Envoyer mes réponses";
+});
+}
+</script>
+</body>
+</html>
