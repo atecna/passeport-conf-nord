@@ -62,6 +62,17 @@ input[type=text]:focus,select:focus{outline:3px solid var(--yel);border-color:va
 .mys{margin-top:20px;background:var(--pink);border:2.5px dashed var(--red);border-radius:14px;padding:16px;text-align:center}
 .mys h3{font-family:Cookie,cursive;font-weight:400;font-size:34px;margin:0}
 .mys input{max-width:360px;text-align:center;text-transform:uppercase;letter-spacing:.15em;font-weight:900;font-size:20px}
+.progbox{background:#fff;border:2.5px solid var(--navy);border-radius:16px;padding:0;margin-top:0;overflow:hidden}
+.progbox>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--navy);color:#fff;font-size:17px}
+.progbox>summary::-webkit-details-marker{display:none}
+.progbox>summary::after{content:"Masquer ▴";font-size:13px;font-weight:700;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.progbox:not([open])>summary::after{content:"Afficher ▾"}
+.progbox>summary:focus-visible{outline:3px solid var(--yel)}
+.slots{padding:6px 18px 12px}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #e6eaf0}.slot:first-child{border:0}
+.slot .hr{font-weight:900;color:var(--red);font-size:17px;line-height:1.2}.slot .hr small{display:block;color:var(--soft);font-weight:700;font-size:13px}
+.slot .bd b{color:var(--navy);font-size:16px}.slot .bd small{display:block;color:var(--soft);font-weight:600;margin:2px 0 4px}.slot .bd p{margin:0;font-size:15px}
+.slot.brk .bd b{color:var(--soft);font-style:italic;font-weight:700}
 details{margin-top:16px;background:#fff;border:2px solid #d5dce5;border-radius:12px;padding:10px 14px}
 summary{cursor:pointer;font-weight:800;color:var(--navy);min-height:28px}
 .conf{padding:10px 0;border-top:1px solid #e6eaf0}.conf:first-of-type{border:0}
@@ -76,9 +87,17 @@ summary{cursor:pointer;font-weight:800;color:var(--navy);min-height:28px}
 .chip span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid var(--cc,#b8c3d1);font-weight:700;font-size:14px;color:var(--ink);background:#fff;cursor:pointer}
 .chip input:checked+span{background:var(--cc,var(--navy));color:#fff}
 .chip input:focus-visible+span{outline:3px solid var(--yel)}
-.music{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:10px}
+.music{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px 12px}
 .mrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:2px solid #d5dce5;border-radius:14px;padding:10px}
 .vy{width:40px;height:40px}
+.q,.mrow{position:relative}
+.mrow{padding-top:20px}.q{padding-top:20px}
+.q:not(:has(input:checked)),.mrow:not(:has(input:checked)){border-style:dashed;border-color:#b8c3d1}
+.q:has(input:checked),.mrow:has(input:checked){border-color:var(--navy);background:#f1f5fa}
+.q::after,.mrow::after{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;line-height:1.4}
+.q:not(:has(input:checked))::after,.mrow:not(:has(input:checked))::after{content:"à répondre";background:#fff;color:var(--soft);border:1.5px dashed #b8c3d1}
+.q:has(input:checked)::after,.mrow:has(input:checked)::after{content:"✎ saisi";background:var(--navy);color:#fff;border:1.5px solid var(--navy)}
+.cnt{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:800;font-size:14px}
 .mrow .chip span{min-height:34px;padding:4px 10px;font-size:13px}
 /* send */
 .send{text-align:center}
@@ -133,7 +152,7 @@ footer .t{font-family:Cookie,cursive;font-size:36px}
 </svg></div>
  </div>
 </header>
-<nav><div class="wrap"><a href="#toi">Toi</a><a href="#mots">Mots croisés</a><a href="#houblon">Quiz au houblon</a><a href="#musical">Quiz musical</a><a href="#envoi">Envoyer</a></div></nav>
+<nav><div class="wrap"><a href="#toi">Toi</a><a href="#programme">Programme</a><a href="#mots">Mots croisés</a><a href="#houblon">Quiz au houblon</a><a href="#musical">Quiz musical</a><a href="#envoi">Envoyer</a></div></nav>
 
 <main class="wrap">
 <section id="toi">
@@ -215,6 +234,12 @@ footer .t{font-family:Cookie,cursive;font-size:36px}
  </div>
 </section>
 
+<section id="programme">
+ <h2>Le programme du jour</h2>
+ <p class="lead">Jeudi 17 décembre. Les résumés des confs donnent les mots du premier jeu, garde-les sous la main.</p>
+ <details class="progbox" id="progbox" open><summary>Programme · jeudi 17 décembre</summary><div class="slots"><div class="slot brk"><div class="hr">09:30</div><div class="bd"><b>Accueil et lancement de la journée</b></div></div><div class="slot"><div class="hr">09:45<small>10:15</small></div><div class="bd"><b>Agency Agentic Platform : le projet à l’ère de l’IA</b><small>William Ferreira et Florian Chevallier · Toulouse + visio</small><p>Un skill par-ci, un assistant par-là… L’Agency Agentic Platform (AAP) rassemble agents et skills dans une plateforme commune, une usine agentique qui accompagne un projet de l’appel d’offres à la maintenance, avec une validation humaine à chaque étape.</p></div></div><div class="slot"><div class="hr">10:30<small>11:00</small></div><div class="bd"><b>L’IA générative au service du test</b><small>Ludivine Dauthuille · Lille + visio</small><p>La qualité, c’est répondre aux besoins des utilisateurs. L’IA ne change ni le cycle de test ni les rôles, mais elle accélère chaque étape : la QA devient une QA augmentée. L’IA accélère, l’équipe QA pilote.</p></div></div><div class="slot"><div class="hr">11:15<small>11:45</small></div><div class="bd"><b>Et toi, tu fais quoi quand ça dérape ?</b><small>Cécile D’Amico · Lille + visio</small><p>Une remarque sur les origines, un faux compliment qui cache un stéréotype… On apprend à repérer les micro-agressions du quotidien et à muscler ses réflexes, pour ne plus rester sans voix, qu’on soit ciblé·e ou témoin.</p></div></div><div class="slot brk"><div class="hr">12:00<small>14:00</small></div><div class="bd"><b>Pause déjeuner</b></div></div><div class="slot brk"><div class="hr">13:15</div><div class="bd"><b>Quiz musical</b></div></div><div class="slot"><div class="hr">14:00<small>14:30</small></div><div class="bd"><b>Super, l’IA fait mon taf… Alors pourquoi je me sens encore plus débordé ?</b><small>Maxime Gonzalez et Cécile D’Amico · Lille et Lyon + visio</small><p>L’IA promet de nous faire gagner du temps, mais notre cerveau est-il vraiment soulagé ? Études, retours d’expérience et pistes concrètes face à la charge cognitive, mentale et attentionnelle.</p></div></div><div class="slot"><div class="hr">14:45<small>15:15</small></div><div class="bd"><b>De l’idée au produit en quelques clics : et si tout le monde pouvait bâtir sa propre app IA &amp; Data ?</b><small>Mohamed Diakité · 100 % visio</small><p>Comment passer d’une idée à un MVP sans monter d’infrastructure ? Découverte de Databricks Apps pour créer et tester vite une application data ou IA, accessible à tous les profils.</p></div></div><div class="slot"><div class="hr">15:30<small>16:00</small></div><div class="bd"><b>Ton CV est-il invisible ? Ce que l’IA change pour les candidats</b><small>Ségolène Varet · Lille + visio</small><p>Ton curriculum vitae est de plus en plus souvent filtré par des outils d’IA avant d’être lu. Comment ces outils le lisent, et des actions concrètes pour améliorer sa visibilité.</p></div></div><div class="slot"><div class="hr">16:30<small>17:00</small></div><div class="bd"><b>Du copier-coller à l’agent : l’expertise webperf augmentée par l’IA</b><small>Anthony Melique · Lille + visio</small><p>Du tableur rempli à la main à un outil d’audit presque autonome, codé avec une IA agentique : quatre étapes d’outillage webperf. Le fil rouge : la place de l’expertise métier face à l’IA.</p></div></div><div class="slot brk"><div class="hr">18:30</div><div class="bd"><b>Atecnapéro de Noël · Brasserie Cambier, Croix</b></div></div></div></details>
+</section>
+
 <section id="mots">
  <h2>Mission 1 · Les mots croisés</h2>
  <p class="lead">Chaque définition renvoie au résumé d’une conférence. Tape le mot-clé sous sa définition : la grille se remplit toute seule. Les cases roses donnent le mot mystère.</p>
@@ -229,12 +254,14 @@ footer .t{font-family:Cookie,cursive;font-size:36px}
 <section id="houblon">
  <h2>Mission 2 · Le quiz au houblon</h2>
  <p class="lead">Choisis la bonne ville pour chaque question. Chaque réponse est l’une de nos six villes.</p>
+ <p class="cnt" id="bcnt"></p>
  <div id="beer"></div>
 </section>
 
 <section id="musical">
  <h2>Mission 3 · Le quiz musical</h2>
  <p class="lead">13h15, pendant la pause déjeuner. Pour chaque extrait, retrouve l’agence liée à la chanson ou à l’artiste. On ne cherche ni le titre ni l’artiste, seulement la ville. <b>18 extraits, 3 par ville.</b></p>
+ <p class="cnt" id="mcnt"></p>
  <div class="music" id="music"></div>
 </section>
 
@@ -305,11 +332,13 @@ function fill(d){
 function recap(){
  const d=collect(),xn=Object.values(d.xw).filter(Boolean).length,bn=d.houblon.filter(Boolean).length,mn=d.musique.filter(Boolean).length;
  const it=[["Identité",d.prenom&&d.nom&&d.equipe?1:0,d.prenom&&d.nom&&d.equipe?"complète":"à compléter"],["Mots croisés",xn==12,xn+"/12"],["Mot mystère",!!d.mystere,d.mystere?"rempli":"vide"],["Houblon",bn==6,bn+"/6"],["Musical",mn==18,mn+"/18"]];
+ $("bcnt").textContent="Réponses saisies : "+bn+"/6";$("mcnt").textContent="Réponses saisies : "+mn+"/18";
  $("recap").innerHTML=it.map(([a,ok,b])=>`<span class="${ok?"ok":""}">${a} : ${b}</span>`).join("");
 }
 let tm;function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}},300);recap()}
 document.addEventListener("change",save);document.querySelector("main").addEventListener("input",save);
 try{fill(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+try{const pb=$("progbox");if(localStorage.getItem(KEY+"-prog")==="0")pb.open=false;pb.addEventListener("toggle",()=>{try{localStorage.setItem(KEY+"-prog",pb.open?"1":"0")}catch(e){}})}catch(e){}
 (function(){const ks=Object.keys(TEAMN);let tt="";try{tt=localStorage.getItem(KEY+"-team")||""}catch(e){}
  if(!TEAMN[tt])tt=radio("team");if(!TEAMN[tt])tt=ks[Math.floor(Math.random()*ks.length)];
  try{localStorage.setItem(KEY+"-team",tt)}catch(e){}
